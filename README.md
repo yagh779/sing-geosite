@@ -8,7 +8,7 @@ the trimmed `dlc.dat` published by
 
 | Tag | Description |
 | --- | --- |
-| `cn@!cn` | Domains in the `cn` list that carry the `!cn` attribute (services originating outside mainland China with no mainland access point). |
+| `cn@!cn` | The `cn` closure resolved with inclusion bans ignored, keeping only domains tagged `!cn` (equivalent to upstream v2fly's `category-cn-expat`: Chinese services whose access points are outside mainland China). |
 | `geolocation-!cn@cn` | Domains in the `geolocation-!cn` list that carry the `cn` attribute. |
 
 For each tag both a sing-box **source** rule-set (`.json`, `version: 3`) and a
@@ -58,7 +58,9 @@ The generated files are published to the `rule-set` branch. Only the `main` and
 - Source: [`yagh779/domain-list-community`](https://github.com/yagh779/domain-list-community) (`dlc.dat` from the `release` branch)
 - Publish target: [`yagh779/sing-geosite`](https://github.com/yagh779/sing-geosite) (`rule-set` branch)
 
-The source repository is itself a repackaging fork of
-[`v2fly/domain-list-community`](https://github.com/v2fly/domain-list-community),
-with a small `@!cn` overlay sourced from
-[`nekolsd/domain-list-community`](https://github.com/nekolsd/domain-list-community).
+The source repository rebuilds this trimmed `dlc.dat` directly from the source
+tree of
+[`v2fly/domain-list-community`](https://github.com/v2fly/domain-list-community);
+no pre-built or third-party `dlc.dat` is used. `cn@!cn` is the `cn` closure
+resolved with inclusion bans (`@-attr`) ignored, which reproduces upstream
+v2fly's `category-cn-expat` selection.

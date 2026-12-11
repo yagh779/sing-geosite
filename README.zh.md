@@ -8,7 +8,7 @@
 
 | 标签 | 说明 |
 | --- | --- |
-| `cn@!cn` | `cn` 列表中带 `!cn` 属性（源自中国大陆以外、无中国大陆访问节点）的域名。 |
+| `cn@!cn` | 解析 `cn` 闭包时忽略 include 排除属性、仅保留带 `!cn` 属性的域名（等价于上游 v2fly 的 `category-cn-expat`：接入点在境外的中国服务）。 |
 | `geolocation-!cn@cn` | `geolocation-!cn` 列表中带 `cn` 属性的域名。 |
 
 每个标签同时生成 sing-box **源**规则集（`.json`，`version: 3`）与**编译后的二进制**
@@ -55,7 +55,8 @@ rule-set/geolocation-!cn@cn.srs
 - 数据源：[`yagh779/domain-list-community`](https://github.com/yagh779/domain-list-community)（`release` 分支上的 `dlc.dat`）
 - 发布目标：[`yagh779/sing-geosite`](https://github.com/yagh779/sing-geosite)（`rule-set` 分支）
 
-数据源仓库本身是
+数据源仓库直接从
 [`v2fly/domain-list-community`](https://github.com/v2fly/domain-list-community)
-的重新打包分支，其中 `@!cn` 覆盖部分来自
-[`nekolsd/domain-list-community`](https://github.com/nekolsd/domain-list-community)。
+的源码树重建该精简 `dlc.dat`，不使用任何预编译或第三方 `dlc.dat`。`cn@!cn`
+即在解析 `cn` 闭包时忽略 include 排除属性（`@-attr`）后得到的集合，等价于上游
+v2fly 的 `category-cn-expat`。
